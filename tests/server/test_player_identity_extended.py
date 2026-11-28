@@ -184,22 +184,22 @@ class TestGameStartedPlayersInfo:
 
 
 @pytest.mark.asyncio
-class TestProcessClientMessageChatPriority:
+class TestV2ChatPriority:
     """Чат обрабатывается до проверки хода (можно писать не в свой ход)."""
 
-    async def test_chat_does_not_require_game_state(self):
-        from backend.session.messages import _process_client_message_locked
+    async def test_v2_chat_does_not_require_game_state(self):
+        from backend.session.v2.messages import _process_v2_client_message_locked
 
         ws = AsyncMock()
         with patch(
-            "backend.session.messages.handle_chat_message",
+            "backend.session.v2.messages.handle_chat_message",
             new_callable=AsyncMock,
             return_value=True,
         ) as chat_mock:
-            ok = await _process_client_message_locked(
+            ok = await _process_v2_client_message_locked(
                 "room1",
                 "c1",
-                {"type": "chat", "text": "hi"},
+                {"v": 2, "t": "chat", "text": "hi"},
                 ws,
                 is_ai_room=False,
             )

@@ -382,15 +382,15 @@ class TestManyRoomsNoLeak:
         assert_registries_empty()
 
     async def test_process_move_acquires_lock_then_releases(self):
-        """Лок комнаты не должен оставаться захваченным после хода."""
-        from backend.session import process_client_message
-        from backend.board_utils import keys_int_to_str, get_starting_board
+        """Лок комнаты не должен оставаться захваченным после хода (v2-путь)."""
+        from backend.session.v2.messages import process_v2_client_message
+        from backend.board_utils import get_starting_board
 
         room_id = "t-lock-move"
         board = get_starting_board()
         game = {
             "board": board,
-            "mover": "белый",
+            "mover": "черный",
             "game_over": False,
             "move_history": [],
             "pending_batyr_captures": [],
@@ -415,24 +415,24 @@ class TestManyRoomsNoLeak:
             game.clear()
             game.update(g)
 
-        manager.connections[room_id] = {"p-white": ws, "p-black": AsyncMock()}
+        manager.connections[room_id] = {"p-white": AsyncMock(), "p-black": ws}
 
-        with patch("backend.session.messages.get_game", side_effect=get_game):
-            with patch("backend.session.messages.get_room", side_effect=get_room):
-                with patch("backend.game_helpers.set_game", side_effect=set_game):
-                    with patch("backend.session.messages.manager.send_to_room", new_callable=AsyncMock):
-                            await process_client_message(
-                                room_id,
-                                "p-black",
-                                {
-                                    "board": keys_int_to_str(board),
-                                    "movers_color": "черный",
-                                    "move_from": "position12",
-                                    "move_to": "position20",
-                                },
-                                ws,
-                                is_ai_room=False,
-                            )
+        with patch("backend.session.v2.messages.get_game", side_effect=get_game):
+            with patch("backend.session.v2.messages.get_room", side_effect=get_room):
+                with patch(
+                    "backend.session.v2.messages.apply_move_result", new_callable=AsyncMock
+                ) as apply_mock:
+                    apply_mock.return_value = None
+                    with patch(
+                        "backend.session.v2.messages.manager.broadcast_move", new_callable=AsyncMock
+                    ):
+                        await process_v2_client_message(
+                            room_id,
+                            "p-black",
+                            {"v": 2, "t": "move", "from": 20, "to": 26, "ply": 1},
+                            ws,
+                            is_ai_room=False,
+                        )
 
         lock = state._room_locks.get(room_id)
         if lock is not None:
