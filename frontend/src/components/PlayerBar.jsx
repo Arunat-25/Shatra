@@ -24,6 +24,9 @@ function PlayerBar({
   const { t } = useTranslation();
   const hasTimer = Boolean(timeControl && timer);
   const isActive = hasTimer && moversColor === color;
+  // Визуальный маркер «сейчас ходит этот игрок» — без привязки к таймеру:
+  // в партиях без контроля времени иначе не видно, чей ход.
+  const isTurn = !gameOver && !waiting && moversColor === color;
   const isSelf = myColor === color;
 
   const [seconds, setSeconds] = useState(() => (
@@ -79,6 +82,7 @@ function PlayerBar({
         'game-player-bar--mobile',
         `game-player-bar--${position}`,
         isSelf ? 'game-player-bar--self' : 'game-player-bar--opponent',
+        isTurn ? 'game-player-bar--turn' : '',
       ].filter(Boolean).join(' ')}
     >
       <div className="game-player-bar__info">

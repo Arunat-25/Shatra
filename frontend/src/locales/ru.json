@@ -311,7 +311,8 @@
     "opponentAnonymous": "Аноним",
     "roomTypePublic": "Открытая",
     "roomTypePrivate": "Приватная",
-    "roomTypeAi": "С ботом"
+    "roomTypeAi": "С ботом",
+    "optionalFields": "Дополнительно (можно заполнить позже)"
   },
   "game": {
     "toLobby": "В лобби",

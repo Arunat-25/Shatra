@@ -50,8 +50,6 @@ export default function Login() {
           </p>
         )}
 
-        <p className="auth-warning">{t('auth.passwordWarning')}</p>
-
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="auth-field">
             <label htmlFor="username">{t('auth.username')}</label>

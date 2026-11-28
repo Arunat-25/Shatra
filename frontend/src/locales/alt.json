@@ -311,7 +311,8 @@
     "opponentAnonymous": "Ады jок",
     "roomTypePublic": "Ачык",
     "roomTypePrivate": "Jабык",
-    "roomTypeAi": "Ботло кожо"
+    "roomTypeAi": "Ботло кожо",
+    "optionalFields": "Дополнительно (можно заполнить позже)"
   },
   "game": {
     "toLobby": "Тӧс кып",

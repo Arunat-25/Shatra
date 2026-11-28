@@ -99,33 +99,36 @@ export default function Register() {
               required
             />
           </div>
-          <div className="auth-field">
-            <label htmlFor="firstName">{t('auth.firstNameOptional')}</label>
-            <input
-              id="firstName"
-              type="text"
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-            />
-          </div>
-          <div className="auth-field">
-            <label htmlFor="lastName">{t('auth.lastNameOptional')}</label>
-            <input
-              id="lastName"
-              type="text"
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-            />
-          </div>
-          <div className="auth-field">
-            <label htmlFor="district">{t('auth.districtOptional')}</label>
-            <select id="district" value={district} onChange={(e) => setDistrict(e.target.value)}>
-              <option value="">{t('auth.districtNone')}</option>
-              {DISTRICTS.map((d) => (
-                <option key={d} value={d}>{districtLabel(d)}</option>
-              ))}
-            </select>
-          </div>
+          <details className="auth-optional">
+            <summary>{t('auth.optionalFields')}</summary>
+            <div className="auth-field">
+              <label htmlFor="firstName">{t('auth.firstNameOptional')}</label>
+              <input
+                id="firstName"
+                type="text"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="lastName">{t('auth.lastNameOptional')}</label>
+              <input
+                id="lastName"
+                type="text"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="district">{t('auth.districtOptional')}</label>
+              <select id="district" value={district} onChange={(e) => setDistrict(e.target.value)}>
+                <option value="">{t('auth.districtNone')}</option>
+                {DISTRICTS.map((d) => (
+                  <option key={d} value={d}>{districtLabel(d)}</option>
+                ))}
+              </select>
+            </div>
+          </details>
           {error && <div className="auth-error">{error}</div>}
           <button type="submit" className="btn-lobby btn-primary" disabled={submitting}>
             {submitting ? t('auth.registering') : t('auth.registerButton')}

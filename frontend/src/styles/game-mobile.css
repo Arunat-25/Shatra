@@ -775,3 +775,24 @@ html.app-shell--game-nav-compact .app-shell--game .waiting-screen--invite {
     overflow: visible;
   }
 }
+
+/* Постоянная полоса «чей ход» на мобильном (хотсит / партия с ботом). */
+.mobile-turn-strip {
+  width: 100%;
+  margin: 6px 0 2px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-weight: 600;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.mobile-turn-strip--white {
+  border-color: var(--gold-dim);
+}
+
+.mobile-turn-strip--black {
+  border-color: var(--border-strong, var(--border-subtle));
+}

@@ -311,7 +311,8 @@
     "opponentAnonymous": "Anonymous",
     "roomTypePublic": "Public",
     "roomTypePrivate": "Private",
-    "roomTypeAi": "vs Bot"
+    "roomTypeAi": "vs Bot",
+    "optionalFields": "Optional details (you can fill these in later)"
   },
   "game": {
     "toLobby": "Lobby",

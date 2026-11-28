@@ -251,6 +251,11 @@
   box-shadow: var(--shadow-sm);
 }
 
+.game-player-bar--turn {
+  border-color: var(--turquoise);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--turquoise-dim);
+}
+
 .game-player-bar__info {
   display: flex;
   align-items: center;
